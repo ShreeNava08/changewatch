@@ -1,13 +1,13 @@
 :root {
-  --bg-deep: #080b11;
-  --panel: rgba(15, 23, 42, 0.65);
-  --panel-border: rgba(255, 255, 255, 0.08);
-  --panel-hover: rgba(30, 41, 59, 0.7);
-  --primary: #3b82f6;
-  --primary-glow: rgba(59, 130, 246, 0.35);
-  --accent: #6366f1;
-  --text-main: #f8fafc;
-  --text-sub: #94a3b8;
+  --bg-deep: #0c0a09;
+  --panel: rgba(28, 25, 23, 0.72);
+  --panel-border: rgba(245, 158, 11, 0.12);
+  --panel-hover: rgba(41, 37, 36, 0.85);
+  --primary: #f59e0b;
+  --primary-glow: rgba(245, 158, 11, 0.35);
+  --accent: #fb923c;
+  --text-main: #fafaf9;
+  --text-sub: #a8a29e;
   --danger-bg: rgba(239, 68, 68, 0.12);
   --danger-border: rgba(239, 68, 68, 0.3);
   --danger-text: #fca5a5;
@@ -53,7 +53,7 @@
 .header {
   border-bottom: 1px solid var(--panel-border);
   backdrop-filter: blur(16px);
-  background: rgba(8, 11, 17, 0.75);
+  background: rgba(12, 10, 9, 0.82);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -72,13 +72,14 @@
   gap: 0.65rem;
 }
 .brand-badge {
-  background: linear-gradient(135deg, #2563eb, #6366f1);
+  background: linear-gradient(135deg, #d97706, #f59e0b);
   color: #fff;
   font-weight: 800;
   font-size: 0.75rem;
   padding: 0.35rem 0.5rem;
   border-radius: 8px;
   letter-spacing: 0.5px;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
 }
 .brand-title {
   font-weight: 700;
@@ -88,9 +89,9 @@
 .brand-tag {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #60a5fa;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
   padding: 0.15rem 0.45rem;
   border-radius: 20px;
 }
@@ -266,9 +267,9 @@
   gap: 0.45rem;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.08);
-  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.28);
   padding: 0.3rem 0.8rem;
   border-radius: 50px;
   margin-bottom: 1.2rem;
@@ -278,7 +279,7 @@
   font-weight: 800;
   letter-spacing: -1.2px;
   line-height: 1.15;
-  background: linear-gradient(180deg, #ffffff 40%, #94a3b8 100%);
+  background: linear-gradient(180deg, #ffffff 40%, #d6d3d1 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 1rem;
@@ -298,7 +299,7 @@
   border-radius: var(--radius);
   backdrop-filter: blur(20px);
   padding: 2rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 .upload-grid {
   display: flex;
@@ -308,12 +309,12 @@
 }
 .dropzone {
   flex: 1;
-  border: 2px dashed rgba(255, 255, 255, 0.12);
+  border: 2px dashed rgba(245, 158, 11, 0.2);
   border-radius: 12px;
   padding: 2.2rem 1.5rem;
   text-align: center;
   cursor: pointer;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(28, 25, 23, 0.45);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   min-height: 155px;
   display: flex;
@@ -325,15 +326,16 @@
   border-color: var(--primary);
   background: var(--panel-hover);
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.12);
 }
 .dropzone.dragging {
-  border-color: #60a5fa;
-  background: rgba(59, 130, 246, 0.12);
+  border-color: #fbbf24;
+  background: rgba(245, 158, 11, 0.15);
 }
 .dropzone.active {
   border-style: solid;
-  border-color: rgba(59, 130, 246, 0.45);
-  background: rgba(59, 130, 246, 0.05);
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.08);
 }
 .dropzone-icon {
   color: var(--text-sub);
@@ -357,13 +359,13 @@
   align-items: center;
   gap: 0.75rem;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.2);
   border-radius: 10px;
   padding: 0.65rem 0.9rem;
   width: 100%;
 }
 .file-chip-icon {
-  color: #60a5fa;
+  color: #fbbf24;
   display: flex;
 }
 .file-chip-meta {
@@ -414,7 +416,7 @@
   font-size: 0.95rem;
   font-weight: 600;
   border-radius: 10px;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #d97706, #f59e0b);
   color: #ffffff;
   border: none;
   cursor: pointer;
@@ -426,7 +428,7 @@
   transition: all 0.2s ease;
 }
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
   transform: translateY(-1px);
   box-shadow: 0 6px 24px var(--primary-glow);
 }
@@ -2469,11 +2471,11 @@
 }
 
 .btn-primary-general {
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
 }
 .btn-primary-general:hover {
-  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  background: linear-gradient(135deg, #b45309, #d97706);
 }
 
 .general-subtext {
