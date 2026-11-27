@@ -1857,51 +1857,52 @@ export default function App() {
 
       {/* Main Workspace */}
       <main className="content">
-        <div className="hero">
-          <div className="hero-pill">
-            <span className="sparkle">✦</span> Autonomous Document Audit Engine
+        {/* Modern Studio Hero Header */}
+        <section className="studio-hero-section">
+          <div className="studio-hero-badge">
+            <span className="sparkle">✦</span>
+            <span>Autonomous Document Audit Studio</span>
+            <span className="studio-badge-divider">•</span>
+            <span className="studio-highlight-text">Groq LPU Ultra-Low Latency</span>
           </div>
-          <h1>Intelligent Document Diff & Change Audit</h1>
-          <p>
-            Upload any two versions of a document. ChangeWatch uses multi-modal optical extraction and Groq-accelerated
-            neural reasoning to pinpoint score adjustments, cutoff shifts, numerical discrepancies, and altered clauses.
+
+          <h1 className="studio-hero-title">
+            Don’t reread 50 pages.<br />
+            <span className="gradient-amber-text">Just see what changed.</span>
+          </h1>
+
+          <p className="studio-hero-sub">
+            The intelligent redline comparison platform built for modern contracts, legal NDAs, invoices, and exam syllabi.
+            Detect stealth clause deletions, pricing alterations, and critical liability traps in 3 seconds.
           </p>
 
-          <div className="hero-quick-cta">
-            <button onClick={() => loadSampleDemo(currentMode)} className="btn-hero-sample">
-              <SparkleIcon />
-              <span>Instant Live Demo ({currentMode.name})</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 3-Step Guide: How to Use ChangeWatch */}
-        <section id="how-it-works" className="steps-onboarding-container">
-          <div className="steps-title-row">
-            <span className="steps-badge">QUICK START</span>
-            <h2>How Everyone Can Use ChangeWatch in 3 Simple Steps</h2>
-          </div>
-          <div className="steps-three-grid">
-            <div className="step-item">
-              <div className="step-num">01</div>
-              <h4>Upload Base & Revised Files</h4>
-              <p>Drag and drop your original document and updated revision. Accepts PDF, Word (.docx), Excel, TXT, or scanned images.</p>
+          {/* Quick Metrics Bar */}
+          <div className="studio-metrics-bar">
+            <div className="metric-pill">
+              <span className="metric-dot" />
+              <span className="metric-bold">3 Seconds</span>
+              <span className="metric-muted">Audit Speed</span>
             </div>
-            <div className="step-item step-item-active">
-              <div className="step-num">02</div>
-              <h4>Neural Multi-Modal Extraction</h4>
-              <p>Embedded OCR processes printed scans and mark sheets. Groq LPU models parse tables, marks, and clause revisions semantically.</p>
+            <div className="metric-pill">
+              <span className="metric-dot" />
+              <span className="metric-bold">5 Domains</span>
+              <span className="metric-muted">Custom Semantics</span>
             </div>
-            <div className="step-item">
-              <div className="step-num">03</div>
-              <h4>Audit Summary & Branded PDF</h4>
-              <p>Inspect exact previous vs revised values, critical vs standard alerts, and export an official PDF audit report.</p>
+            <div className="metric-pill">
+              <span className="metric-dot" />
+              <span className="metric-bold">100% Stateless</span>
+              <span className="metric-muted">Zero Retention</span>
+            </div>
+            <div className="metric-pill">
+              <span className="metric-dot" />
+              <span className="metric-bold">Manus 2.0</span>
+              <span className="metric-muted">Agent Ready</span>
             </div>
           </div>
         </section>
 
         {/* Upload Card / Workbench */}
-        <div className="card glass-card" id="workbench">
+        <div className="card glass-card studio-card" id="workbench">
           {/* Domain Mode Selector */}
           <div className="mode-selector-wrapper">
             <div className="mode-selector-header">
@@ -2832,6 +2833,31 @@ export default function App() {
                 {openFaq === idx && <p className="faq-a">{faq.a}</p>}
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* 3-Step Guide: How to Use ChangeWatch */}
+        <section id="how-it-works" className="steps-onboarding-container">
+          <div className="steps-title-row">
+            <span className="steps-badge">QUICK START</span>
+            <h2>How ChangeWatch Audits Documents in 3 Steps</h2>
+          </div>
+          <div className="steps-three-grid">
+            <div className="step-item">
+              <div className="step-num">01</div>
+              <h4>Upload Base & Revised Files</h4>
+              <p>Drag and drop your original document and updated revision. Accepts PDF, Word (.docx), Excel, TXT, or scanned images.</p>
+            </div>
+            <div className="step-item step-item-active">
+              <div className="step-num">02</div>
+              <h4>Neural Multi-Modal Extraction</h4>
+              <p>Embedded OCR processes printed scans and mark sheets. Groq LPU models parse tables, marks, and clause revisions semantically.</p>
+            </div>
+            <div className="step-item">
+              <div className="step-num">03</div>
+              <h4>Audit Summary & Branded PDF</h4>
+              <p>Inspect exact previous vs revised values, critical vs standard alerts, and export an official PDF audit report.</p>
+            </div>
           </div>
         </section>
 
