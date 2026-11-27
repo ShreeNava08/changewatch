@@ -2097,9 +2097,67 @@ export default function App() {
                   <span>{error}</span>
                 </div>
               )}
+
+              {/* Quick Sample Selector Bar: Instant 1-Click Load */}
+              <div className="deck-samples-bar">
+                <span className="samples-label">TRY REAL AUDIT SCENARIO:</span>
+                <div className="samples-pills-row">
+                  {AUDIT_MODES.slice(0, 4).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => loadSampleDemo(m)}
+                      className={`sample-pill-btn sample-${m.id}`}
+                      title={`Load sample ${m.name} revision`}
+                    >
+                      <span className="sample-pill-icon">{m.icon}</span>
+                      <span>{m.name.split(" ")[0]}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Supported Formats Chip Bar */}
+              <div className="deck-supported-formats">
+                <span className="formats-label">SUPPORTED FORMATS:</span>
+                <div className="formats-tags">
+                  <span className="format-tag">.PDF (Vector/Scanned)</span>
+                  <span className="format-tag">.DOCX (Word)</span>
+                  <span className="format-tag">.XLSX (Excel)</span>
+                  <span className="format-tag">.CSV</span>
+                  <span className="format-tag">OCR Scans (.PNG, .JPG)</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
+
+        {/* Live Redline Capabilities Banner (Fills below-grid space with value) */}
+        {!result && (
+          <section className="cockpit-capabilities-strip">
+            <div className="cap-item">
+              <div className="cap-icon-box">🔍</div>
+              <div className="cap-text">
+                <h4>Clause Shift & Deletion Tracking</h4>
+                <p>Pinpoints subtle indemnification, liability, and payment term modifications hidden in revised drafts.</p>
+              </div>
+            </div>
+            <div className="cap-item">
+              <div className="cap-icon-box">⚡</div>
+              <div className="cap-text">
+                <h4>Sub-Word Token Diffs</h4>
+                <p>Highlights exact numerical shifts, date extensions, score adjustments, and percent changes inline.</p>
+              </div>
+            </div>
+            <div className="cap-item">
+              <div className="cap-icon-box">📄</div>
+              <div className="cap-text">
+                <h4>1-Click Vector PDF Certificates</h4>
+                <p>Export branded, high-res audit reports with categorized risk priority tags and action checklists.</p>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Results Display */}
         {result && (
