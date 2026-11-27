@@ -4356,17 +4356,22 @@
   padding: 2.5rem 1.5rem 2.5rem;
 }
 
+/* Cockpit Grid & Split-Screen Alignment */
 .cockpit-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  gap: 2.25rem;
-  align-items: flex-start;
-  margin-bottom: 3.5rem;
+  gap: 2.5rem;
+  align-items: center; /* Centers both panels vertically for equal margins above and below */
+  margin-top: 1.25rem;
+  margin-bottom: 3rem;
 }
 
 /* Left Pane: Pitch & Domain Matrix */
 .cockpit-left-pane {
   padding-right: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .cockpit-title {
@@ -4493,30 +4498,67 @@
   line-height: 1.45;
 }
 
-/* Trust Pills */
-.cockpit-trust-pills {
-  display: flex;
+/* Enterprise Trust Grid: Spans the full horizontal width evenly */
+.cockpit-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.65rem;
-  flex-wrap: wrap;
+  width: 100%;
 }
 
-.trust-pill-item {
-  display: inline-flex;
+.trust-grid-card {
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
-  background: rgba(28, 25, 23, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  padding: 0.25rem 0.65rem;
-  border-radius: 20px;
-  font-size: 0.74rem;
-  color: #a8a29e;
+  gap: 0.6rem;
+  background: rgba(28, 25, 23, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.trust-grid-card:hover {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(41, 37, 36, 0.8);
+}
+
+.trust-grid-meta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.trust-grid-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #fafaf9;
+  white-space: nowrap;
+}
+
+.trust-grid-sub {
+  font-size: 0.68rem;
+  color: #78716c;
+  white-space: nowrap;
 }
 
 .trust-pill-dot {
-  width: 5px;
-  height: 5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+  flex-shrink: 0;
+}
+
+.trust-pill-dot.dot-amber {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.trust-pill-dot.dot-cyan {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
 }
 
 /* Right Pane: Deck Card */

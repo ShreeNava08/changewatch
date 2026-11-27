@@ -1927,19 +1927,28 @@ export default function App() {
               <p className="cockpit-mode-desc">{currentMode.tagline}</p>
             </div>
 
-            {/* Live Trust Bar */}
-            <div className="cockpit-trust-pills">
-              <div className="trust-pill-item">
+            {/* Enterprise Trust Grid: Spans the full horizontal width */}
+            <div className="cockpit-trust-grid">
+              <div className="trust-grid-card">
                 <span className="trust-pill-dot" />
-                <span>Zero Data Retention</span>
+                <div className="trust-grid-meta">
+                  <span className="trust-grid-title">Zero Data Retention</span>
+                  <span className="trust-grid-sub">Files purged post-audit</span>
+                </div>
               </div>
-              <div className="trust-pill-item">
-                <span className="trust-pill-dot" />
-                <span>Stateless Memory</span>
+              <div className="trust-grid-card">
+                <span className="trust-pill-dot dot-amber" />
+                <div className="trust-grid-meta">
+                  <span className="trust-grid-title">Stateless Memory</span>
+                  <span className="trust-grid-sub">No model training</span>
+                </div>
               </div>
-              <div className="trust-pill-item">
-                <span className="trust-pill-dot" />
-                <span>Manus 2.0 Ready</span>
+              <div className="trust-grid-card">
+                <span className="trust-pill-dot dot-cyan" />
+                <div className="trust-grid-meta">
+                  <span className="trust-grid-title">Manus 2.0 Agentic</span>
+                  <span className="trust-grid-sub">Autonomous API ready</span>
+                </div>
               </div>
             </div>
           </div>
