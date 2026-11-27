@@ -228,6 +228,112 @@ ${newText.slice(0, 15000)}
   }
 );
 
+// Autonomous Agent & Manus AI 2.0 Integration Endpoint
+// Allows Manus agents and external automations to compare documents via JSON payload or raw text
+app.post("/api/agent/audit", async (req, res) => {
+  try {
+    const { oldText, newText, title, domain = "Legal" } = req.body;
+
+    if (!oldText || !newText) {
+      return res.status(400).json({
+        error: "Missing required text fields: 'oldText' and 'newText' must be provided.",
+      });
+    }
+
+    if (oldText.trim() === newText.trim()) {
+      return res.json({
+        agentStatus: "COMPLETED",
+        domain,
+        summary: "Both document versions are 100% identical. Zero risk detected.",
+        riskLevel: "NONE",
+        totalChanges: 0,
+        criticalRisks: [],
+        standardChanges: [],
+        actions: ["No legal or operational action required."],
+      });
+    }
+
+    const codeDiff = getExactDifferences(oldText, newText);
+
+    if (!process.env.GROQ_API_KEY) {
+      return res.status(500).json({ error: "GROQ_API_KEY is missing on server." });
+    }
+
+    const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+    const prompt = `
+You are the ChangeWatch Autonomous Agent Engine, integrated with Manus AI 2.0.
+Perform an exhaustive semantic clause audit between the OLD and NEW drafts below.
+Audit Domain: ${domain}
+Document Title: ${title || "Contract / Agreement"}
+
+Raw textual differences detected:
+Removed: ${JSON.stringify(codeDiff.removed.slice(0, 40))}
+Added: ${JSON.stringify(codeDiff.added.slice(0, 40))}
+
+Identify:
+1. Critical high-risk changes (price hikes, liability shifts, IP loss, termination penalties, restrictive covenants)
+2. Standard operational modifications (date tweaks, formatting, minor phrasing)
+3. Direct recommended actions for the agent/user
+
+Return ONLY valid JSON matching this schema:
+{
+  "summary": "Executive briefing for the user",
+  "riskLevel": "HIGH | MEDIUM | LOW",
+  "totalChanges": 1,
+  "criticalRisks": [
+    {
+      "clause": "Title/Clause Name",
+      "impact": "Financial/Legal impact",
+      "oldValue": "old text snippet",
+      "newValue": "new text snippet",
+      "recommendation": "Advice"
+    }
+  ],
+  "standardChanges": [
+    {
+      "title": "Title",
+      "oldValue": "old text",
+      "newValue": "new text"
+    }
+  ],
+  "actions": [
+    "Next step"
+  ]
+}
+
+OLD DRAFT:
+${oldText.slice(0, 15000)}
+
+NEW DRAFT:
+${newText.slice(0, 15000)}
+`;
+
+    const chatCompletion = await groq.chat.completions.create({
+      messages: [
+        { role: "system", content: "You output valid JSON for autonomous agent decision-making." },
+        { role: "user", content: prompt },
+      ],
+      model: "llama-3.3-70b-versatile",
+      response_format: { type: "json_object" },
+    });
+
+    const responseText = chatCompletion.choices[0]?.message?.content || "{}";
+    const result = JSON.parse(responseText.trim());
+
+    res.json({
+      agentStatus: "SUCCESS",
+      provider: "ChangeWatch AI + Manus 2.0 Agentic Protocol",
+      timestamp: new Date().toISOString(),
+      ...result,
+    });
+  } catch (error) {
+    console.error("AGENT AUDIT ERROR:", error);
+    res.status(500).json({
+      error: error.message || "Failed to execute autonomous agent audit.",
+    });
+  }
+});
+
 // Real-Time Neural Chat Route: Grounded Q&A on Diff Context
 app.post("/api/chat", async (req, res) => {
   try {
