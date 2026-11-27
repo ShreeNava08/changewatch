@@ -1856,277 +1856,250 @@ export default function App() {
       </header>
 
       {/* Main Workspace */}
-      <main className="content">
-        {/* Modern Studio Hero Header */}
-        <section className="studio-hero-section">
-          <div className="studio-hero-badge">
-            <span className="sparkle">✦</span>
-            <span>Autonomous Document Audit Studio</span>
-            <span className="studio-badge-divider">•</span>
-            <span className="studio-highlight-text">Groq LPU Ultra-Low Latency</span>
-          </div>
-
-          <h1 className="studio-hero-title">
-            Don’t reread 50 pages.<br />
-            <span className="gradient-amber-text">Just see what changed.</span>
-          </h1>
-
-          <p className="studio-hero-sub">
-            The intelligent redline comparison platform built for modern contracts, legal NDAs, invoices, and exam syllabi.
-            Detect stealth clause deletions, pricing alterations, and critical liability traps in 3 seconds.
-          </p>
-
-          {/* Quick Metrics Bar */}
-          <div className="studio-metrics-bar">
-            <div className="metric-pill">
-              <span className="metric-dot" />
-              <span className="metric-bold">3 Seconds</span>
-              <span className="metric-muted">Audit Speed</span>
-            </div>
-            <div className="metric-pill">
-              <span className="metric-dot" />
-              <span className="metric-bold">5 Domains</span>
-              <span className="metric-muted">Custom Semantics</span>
-            </div>
-            <div className="metric-pill">
-              <span className="metric-dot" />
-              <span className="metric-bold">100% Stateless</span>
-              <span className="metric-muted">Zero Retention</span>
-            </div>
-            <div className="metric-pill">
-              <span className="metric-dot" />
-              <span className="metric-bold">Manus 2.0</span>
-              <span className="metric-muted">Agent Ready</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Upload Card / Workbench */}
-        <div className="card glass-card studio-card" id="workbench">
-          {/* Domain Mode Selector */}
-          <div className="mode-selector-wrapper">
-            <div className="mode-selector-header">
-              <span className="mode-selector-label">SELECT AUDIT DOMAIN MODE</span>
-              <span className={`mode-badge-pill badge-${selectedModeId}`}>{currentMode.badge}</span>
+      <main className="content content-cockpit">
+        {/* Cockpit Top Split Grid: Left Hero Pitch & Live Stats | Right Quick Workbench */}
+        <section className="cockpit-grid">
+          {/* Left Column: Mission, Domain Switcher & Quick Demo */}
+          <div className="cockpit-left-pane">
+            <div className="studio-hero-badge">
+              <span className="sparkle">✦</span>
+              <span>Autonomous Redline Engine</span>
+              <span className="studio-badge-divider">•</span>
+              <span className="studio-highlight-text">Groq LPU 3s Audit</span>
             </div>
 
-            {/* Top 4 Primary Domain Categories */}
-            <div className="mode-pills-grid">
-              {AUDIT_MODES.slice(0, 4).map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => handleModeChange(m.id)}
-                  className={`mode-pill-btn mode-${m.id} ${selectedModeId === m.id ? "active" : ""}`}
-                >
-                  <span className={`mode-icon-circle icon-bg-${m.id}`}>{m.icon}</span>
-                  <span className="mode-text">{m.name}</span>
-                </button>
-              ))}
-            </div>
+            <h1 className="cockpit-title">
+              Precision Document Diffing.<br />
+              <span className="gradient-amber-text">Catch what humans miss.</span>
+            </h1>
 
-            {/* Dedicated "General & Others" Soft Pill Below */}
-            {AUDIT_MODES[4] && (
-              <div className="general-mode-wrapper">
-                <button
-                  type="button"
-                  onClick={() => handleModeChange(AUDIT_MODES[4].id)}
-                  className={`mode-pill-btn mode-pill-soft-general mode-general ${selectedModeId === AUDIT_MODES[4].id ? "active" : ""}`}
-                >
-                  <span className="mode-icon-circle icon-bg-general">{AUDIT_MODES[4].icon}</span>
-                  <span className="mode-text">{AUDIT_MODES[4].name}</span>
-                  <span className="soft-desc-pill">Universal File & Text Diff</span>
-                </button>
+            <p className="cockpit-description">
+              Compare revised contracts, NDAs, invoices, and exam scorecards in seconds.
+              Detect stealth price hikes, clause deletions, and shifted liability caps with full side-by-side redlines.
+            </p>
+
+            {/* Quick Demo Trigger CTA */}
+            <div className="cockpit-demo-box">
+              <div className="demo-box-text">
+                <span className="demo-box-title">⚡ Instant Experience</span>
+                <span className="demo-box-sub">Load sample audit without uploading files</span>
               </div>
-            )}
-
-            <p className="mode-tagline-text">{currentMode.tagline}</p>
-          </div>
-
-          <form onSubmit={handleCompare}>
-            <div className="upload-grid">
-              {/* Document 1 */}
-              <div
-                className={`dropzone ${oldFile ? "active" : ""} ${isDraggingOld ? "dragging" : ""}`}
-                onDragOver={(e) => { e.preventDefault(); setIsDraggingOld(true); }}
-                onDragLeave={() => setIsDraggingOld(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setIsDraggingOld(false);
-                  if (e.dataTransfer.files?.[0]) setOldFile(e.dataTransfer.files[0]);
-                }}
-                onClick={() => !oldFile && oldInputRef.current?.click()}
-              >
-                <input
-                  type="file"
-                  ref={oldInputRef}
-                  accept=".pdf,.docx,.txt,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.webp"
-                  style={{ display: "none" }}
-                  onChange={(e) => e.target.files?.[0] && setOldFile(e.target.files[0])}
-                />
-                {oldFile ? (
-                  <div className="file-chip">
-                    <div className="file-chip-icon"><FileIcon /></div>
-                    <div className="file-chip-meta">
-                      <span className="file-chip-name">{oldFile.name}</span>
-                      <span className="file-chip-size">
-                        {oldFile.size ? `${(oldFile.size / 1024).toFixed(1)} KB` : "Sample File"} • Ready
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className="remove-btn"
-                      onClick={(e) => { e.stopPropagation(); setOldFile(null); }}
-                    >
-                      <CloseIcon />
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <div className="dropzone-icon"><UploadIcon /></div>
-                    <div className="dropzone-label">1. Original Version (Base)</div>
-                    <p className="dropzone-sub">Drop PDF, Word, Excel, TXT, or Scanned Image</p>
-                  </>
-                )}
-              </div>
-
-              {/* Arrow */}
-              <div className="arrow-divider">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </div>
-
-              {/* Document 2 */}
-              <div
-                className={`dropzone ${newFile ? "active" : ""} ${isDraggingNew ? "dragging" : ""}`}
-                onDragOver={(e) => { e.preventDefault(); setIsDraggingNew(true); }}
-                onDragLeave={() => setIsDraggingNew(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setIsDraggingNew(false);
-                  if (e.dataTransfer.files?.[0]) setNewFile(e.dataTransfer.files[0]);
-                }}
-                onClick={() => !newFile && newInputRef.current?.click()}
-              >
-                <input
-                  type="file"
-                  ref={newInputRef}
-                  accept=".pdf,.docx,.txt,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.webp"
-                  style={{ display: "none" }}
-                  onChange={(e) => e.target.files?.[0] && setNewFile(e.target.files[0])}
-                />
-                {newFile ? (
-                  <div className="file-chip">
-                    <div className="file-chip-icon"><FileIcon /></div>
-                    <div className="file-chip-meta">
-                      <span className="file-chip-name">{newFile.name}</span>
-                      <span className="file-chip-size">
-                        {newFile.size ? `${(newFile.size / 1024).toFixed(1)} KB` : "Sample File"} • Ready
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className="remove-btn"
-                      onClick={(e) => { e.stopPropagation(); setOldFile(null); }}
-                    >
-                      <CloseIcon />
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <div className="dropzone-icon"><UploadIcon /></div>
-                    <div className="dropzone-label">2. Updated Version (Target)</div>
-                    <p className="dropzone-sub">Drop PDF, Word, Excel, TXT, or Scanned Image</p>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* Workbench Security & Privacy Trust Strip */}
-            <div className="workbench-trust-strip">
-              <span className="trust-item">
-                <span className="trust-icon"><ShieldIcon /></span>
-                <span>Zero Data Retention</span>
-              </span>
-              <span className="trust-dot">•</span>
-              <span className="trust-item">
-                <span className="trust-icon"><LockIcon /></span>
-                <span>TLS 1.3 256-bit AES</span>
-              </span>
-              <span className="trust-dot">•</span>
-              <span className="trust-item">
-                <span className="trust-icon"><CpuIcon /></span>
-                <span>Stateless In-Memory Only</span>
-              </span>
-              <span className="trust-dot">•</span>
-              <span className="trust-item">
-                <span className="trust-icon"><CheckIcon /></span>
-                <span>Zero Model Training</span>
-              </span>
-              <a href="#security" className="trust-specs-link">Security Specs ↗</a>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="btn-row">
-              <button
-                type="submit"
-                className={`btn-primary btn-primary-${selectedModeId}`}
-                disabled={loading || !oldFile || !newFile}
-              >
-                {loading ? (
-                  <>
-                    <span className="loader" />
-                    Analyzing Document Differences...
-                  </>
-                ) : (
-                  `Compare in ${currentMode.name} Mode`
-                )}
-              </button>
-
               <button
                 type="button"
                 onClick={() => loadSampleDemo(currentMode)}
-                className="btn-secondary"
+                className="btn-cockpit-demo"
               >
                 <SparkleIcon />
-                <span>Try {currentMode.name} Demo</span>
+                <span>Run Demo</span>
               </button>
-
-              {(oldFile || newFile || result) && (
-                <button type="button" onClick={resetAll} className="btn-ghost">
-                  Reset
-                </button>
-              )}
             </div>
 
-            {engineStatus === "warming" && !loading && (
-              <div className="engine-warmup-banner">
-                <span className="warmup-spinner" />
-                <span>⚡ AI cloud engine is waking up in the background (~15s). Pick your documents and compare anytime!</span>
+            {/* Domain Mode Selector (Compacted Cockpit Selector) */}
+            <div className="cockpit-mode-container">
+              <div className="mode-selector-header">
+                <span className="mode-selector-label">AUDIT DOMAIN MODE</span>
+                <span className={`mode-badge-pill badge-${selectedModeId}`}>{currentMode.badge}</span>
               </div>
-            )}
 
-            {loading && (
-              <div className={`cold-start-note ${engineStatus === "online" ? "note-online" : "note-warming"}`}>
-                {engineStatus === "online" ? (
-                  <span>⚡ Groq Neural LPU is analyzing documents in {currentMode.name} Mode...</span>
-                ) : (
-                  <span>⚡ AI cloud engine is waking up from sleep (~15s)... Your comparison is queued and will execute automatically.</span>
+              <div className="cockpit-mode-strip">
+                {AUDIT_MODES.slice(0, 4).map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => handleModeChange(m.id)}
+                    className={`cockpit-mode-pill mode-${m.id} ${selectedModeId === m.id ? "active" : ""}`}
+                  >
+                    <span className="mode-pill-icon">{m.icon}</span>
+                    <span className="mode-pill-name">{m.name}</span>
+                  </button>
+                ))}
+                {AUDIT_MODES[4] && (
+                  <button
+                    type="button"
+                    onClick={() => handleModeChange(AUDIT_MODES[4].id)}
+                    className={`cockpit-mode-pill mode-general ${selectedModeId === AUDIT_MODES[4].id ? "active" : ""}`}
+                  >
+                    <span className="mode-pill-icon">{AUDIT_MODES[4].icon}</span>
+                    <span className="mode-pill-name">Universal</span>
+                  </button>
                 )}
               </div>
-            )}
-          </form>
-
-          {/* Error Message */}
-          {error && (
-            <div className="error-box">
-              <span className="error-dot" />
-              <span>{error}</span>
+              <p className="cockpit-mode-desc">{currentMode.tagline}</p>
             </div>
-          )}
-        </div>
+
+            {/* Live Trust Bar */}
+            <div className="cockpit-trust-pills">
+              <div className="trust-pill-item">
+                <span className="trust-pill-dot" />
+                <span>Zero Data Retention</span>
+              </div>
+              <div className="trust-pill-item">
+                <span className="trust-pill-dot" />
+                <span>Stateless Memory</span>
+              </div>
+              <div className="trust-pill-item">
+                <span className="trust-pill-dot" />
+                <span>Manus 2.0 Ready</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Upload Deck & Execution Panel */}
+          <div className="cockpit-right-pane" id="workbench">
+            <div className="deck-card">
+              <div className="deck-header">
+                <div className="deck-title-group">
+                  <span className="deck-badge">STAGE 01</span>
+                  <h3>Drop Document Drafts</h3>
+                </div>
+                {(oldFile || newFile || result) && (
+                  <button type="button" onClick={resetAll} className="btn-deck-reset">
+                    Clear Deck
+                  </button>
+                )}
+              </div>
+
+              <form onSubmit={handleCompare}>
+                <div className="deck-drop-grid">
+                  {/* File 1: Base */}
+                  <div
+                    className={`deck-dropzone ${oldFile ? "active" : ""} ${isDraggingOld ? "dragging" : ""}`}
+                    onDragOver={(e) => { e.preventDefault(); setIsDraggingOld(true); }}
+                    onDragLeave={() => setIsDraggingOld(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setIsDraggingOld(false);
+                      if (e.dataTransfer.files?.[0]) setOldFile(e.dataTransfer.files[0]);
+                    }}
+                    onClick={() => !oldFile && oldInputRef.current?.click()}
+                  >
+                    <input
+                      type="file"
+                      ref={oldInputRef}
+                      accept=".pdf,.docx,.txt,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.webp"
+                      style={{ display: "none" }}
+                      onChange={(e) => e.target.files?.[0] && setOldFile(e.target.files[0])}
+                    />
+                    {oldFile ? (
+                      <div className="deck-file-tag">
+                        <div className="file-chip-icon"><FileIcon /></div>
+                        <div className="file-chip-meta">
+                          <span className="deck-file-label">ORIGINAL VERSION</span>
+                          <span className="file-chip-name">{oldFile.name}</span>
+                          <span className="file-chip-size">
+                            {oldFile.size ? `${(oldFile.size / 1024).toFixed(1)} KB` : "Sample File"}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="remove-btn"
+                          onClick={(e) => { e.stopPropagation(); setOldFile(null); }}
+                        >
+                          <CloseIcon />
+                        </button>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="deck-zone-num">V1</div>
+                        <div className="dropzone-icon"><UploadIcon /></div>
+                        <div className="dropzone-label">Original Document</div>
+                        <p className="dropzone-sub">Drop PDF, Word, Excel, TXT, or Scan</p>
+                      </>
+                    )}
+                  </div>
+
+                  {/* File 2: Revised */}
+                  <div
+                    className={`deck-dropzone ${newFile ? "active" : ""} ${isDraggingNew ? "dragging" : ""}`}
+                    onDragOver={(e) => { e.preventDefault(); setIsDraggingNew(true); }}
+                    onDragLeave={() => setIsDraggingNew(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setIsDraggingNew(false);
+                      if (e.dataTransfer.files?.[0]) setNewFile(e.dataTransfer.files[0]);
+                    }}
+                    onClick={() => !newFile && newInputRef.current?.click()}
+                  >
+                    <input
+                      type="file"
+                      ref={newInputRef}
+                      accept=".pdf,.docx,.txt,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.webp"
+                      style={{ display: "none" }}
+                      onChange={(e) => e.target.files?.[0] && setNewFile(e.target.files[0])}
+                    />
+                    {newFile ? (
+                      <div className="deck-file-tag">
+                        <div className="file-chip-icon"><FileIcon /></div>
+                        <div className="file-chip-meta">
+                          <span className="deck-file-label">REVISED VERSION</span>
+                          <span className="file-chip-name">{newFile.name}</span>
+                          <span className="file-chip-size">
+                            {newFile.size ? `${(newFile.size / 1024).toFixed(1)} KB` : "Sample File"}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="remove-btn"
+                          onClick={(e) => { e.stopPropagation(); setNewFile(null); }}
+                        >
+                          <CloseIcon />
+                        </button>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="deck-zone-num">V2</div>
+                        <div className="dropzone-icon"><UploadIcon /></div>
+                        <div className="dropzone-label">Revised Draft</div>
+                        <p className="dropzone-sub">Drop updated version to compare</p>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                {/* Primary Compare Action Button */}
+                <button
+                  type="submit"
+                  className={`btn-primary btn-deck-execute btn-primary-${selectedModeId}`}
+                  disabled={loading || !oldFile || !newFile}
+                >
+                  {loading ? (
+                    <>
+                      <span className="loader" />
+                      Auditing Differences on Groq LPUs...
+                    </>
+                  ) : (
+                    `⚡ Audit Differences in ${currentMode.name} Mode`
+                  )}
+                </button>
+
+                {engineStatus === "warming" && !loading && (
+                  <div className="engine-warmup-banner">
+                    <span className="warmup-spinner" />
+                    <span>⚡ AI engine container is warming up (~15s). Ready to audit anytime!</span>
+                  </div>
+                )}
+
+                {loading && (
+                  <div className={`cold-start-note ${engineStatus === "online" ? "note-online" : "note-warming"}`}>
+                    {engineStatus === "online" ? (
+                      <span>⚡ Groq Neural LPU is analyzing documents in {currentMode.name} Mode...</span>
+                    ) : (
+                      <span>⚡ Cloud engine is waking up (~15s)... Audit queued and executing automatically.</span>
+                    )}
+                  </div>
+                )}
+              </form>
+
+              {/* Error Box */}
+              {error && (
+                <div className="error-box">
+                  <span className="error-dot" />
+                  <span>{error}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
 
         {/* Results Display */}
         {result && (

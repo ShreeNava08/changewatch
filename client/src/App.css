@@ -4346,119 +4346,331 @@
 }
 
 /* =========================================================
-   MODERN STUDIO HERO & REDESIGNED LAYOUT STYLES
+   COCKPIT SPLIT-SCREEN LAYOUT & DECK STYLING
 ========================================================= */
 
-.studio-hero-section {
-  text-align: center;
-  margin-bottom: 2.5rem;
-  position: relative;
+.content-cockpit {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2.5rem;
 }
 
-.studio-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.35rem 0.95rem;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(245, 158, 11, 0.25);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  color: #fde68a;
-  margin-bottom: 1.25rem;
-  backdrop-filter: blur(8px);
+.cockpit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.25rem;
+  align-items: flex-start;
+  margin-bottom: 3.5rem;
 }
 
-.studio-badge-divider {
-  opacity: 0.35;
-  color: #fbbf24;
+/* Left Pane: Pitch & Domain Matrix */
+.cockpit-left-pane {
+  padding-right: 0.5rem;
 }
 
-.studio-highlight-text {
-  font-weight: 600;
-  color: #fbbf24;
-}
-
-.studio-hero-title {
-  font-size: 3.2rem;
+.cockpit-title {
+  font-size: 2.85rem;
   font-weight: 900;
-  letter-spacing: -1.6px;
-  line-height: 1.1;
+  letter-spacing: -1.3px;
+  line-height: 1.12;
   color: #fafaf9;
-  margin: 0 auto 1.1rem;
-  max-width: 800px;
+  margin: 0.75rem 0 1rem;
 }
 
-.gradient-amber-text {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.studio-hero-sub {
-  font-size: 1.05rem;
+.cockpit-description {
+  font-size: 1rem;
   color: #a8a29e;
   line-height: 1.6;
-  max-width: 650px;
-  margin: 0 auto 1.85rem;
+  margin-bottom: 1.5rem;
 }
 
-/* Studio Metrics Bar */
-.studio-metrics-bar {
+/* Cockpit Instant Demo Callout */
+.cockpit-demo-box {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.5rem;
+  justify-content: space-between;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  padding: 0.85rem 1.15rem;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
 }
 
-.metric-pill {
+.demo-box-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-box-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.demo-box-sub {
+  font-size: 0.76rem;
+  color: #d6d3d1;
+}
+
+.btn-cockpit-demo {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  border: none;
+  color: #fff;
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+.btn-cockpit-demo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5);
+}
+
+/* Compact Cockpit Domain Selector */
+.cockpit-mode-container {
   background: rgba(28, 25, 23, 0.65);
   border: 1px solid rgba(245, 158, 11, 0.15);
-  padding: 0.35rem 0.85rem;
-  border-radius: 30px;
-  font-size: 0.78rem;
-  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 1.15rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(12px);
 }
 
-.metric-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #f59e0b;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+.cockpit-mode-strip {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
 }
 
-.metric-bold {
+.cockpit-mode-pill {
+  flex: 1 1 calc(50% - 0.5rem);
+  background: rgba(41, 37, 36, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  color: #a8a29e;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.cockpit-mode-pill:hover {
+  background: rgba(58, 52, 48, 0.9);
   color: #fafaf9;
-  font-weight: 700;
+  border-color: rgba(245, 158, 11, 0.4);
 }
 
-.metric-muted {
+.cockpit-mode-pill.active {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.3), rgba(245, 158, 11, 0.2));
+  border-color: #f59e0b;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+}
+
+.mode-pill-icon {
+  font-size: 1rem;
+}
+
+.cockpit-mode-desc {
+  font-size: 0.78rem;
   color: #78716c;
+  margin: 0.75rem 0 0;
+  line-height: 1.45;
 }
 
-/* Studio Workbench Card */
-.studio-card {
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(245, 158, 11, 0.1);
-  padding: 2.25rem;
+/* Trust Pills */
+.cockpit-trust-pills {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.trust-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(28, 25, 23, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.25rem 0.65rem;
   border-radius: 20px;
+  font-size: 0.74rem;
+  color: #a8a29e;
 }
 
-@media (max-width: 768px) {
-  .studio-hero-title {
+.trust-pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+/* Right Pane: Deck Card */
+.deck-card {
+  background: rgba(28, 25, 23, 0.75);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 20px;
+  padding: 1.75rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(245, 158, 11, 0.12);
+}
+
+.deck-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.deck-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.deck-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.deck-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fafaf9;
+  margin: 0;
+}
+
+.btn-deck-reset {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a8a29e;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-deck-reset:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+/* Deck Dropzones: Side-by-side inside card */
+.deck-drop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.deck-dropzone {
+  border: 2px dashed rgba(245, 158, 11, 0.22);
+  border-radius: 14px;
+  padding: 1.75rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(18, 15, 13, 0.6);
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.deck-dropzone:hover {
+  border-color: #f59e0b;
+  background: rgba(41, 37, 36, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
+}
+
+.deck-dropzone.dragging {
+  border-color: #fbbf24;
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.deck-dropzone.active {
+  border-style: solid;
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.deck-zone-num {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #78716c;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.deck-file-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  text-align: left;
+}
+
+.deck-file-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fbbf24;
+  letter-spacing: 0.5px;
+}
+
+.btn-deck-execute {
+  width: 100%;
+  padding: 0.95rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.4);
+}
+
+@media (max-width: 980px) {
+  .cockpit-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .cockpit-title {
     font-size: 2.25rem;
-    letter-spacing: -1px;
   }
-  .studio-metrics-bar {
-    gap: 0.5rem;
-  }
-  .metric-pill {
-    padding: 0.25rem 0.65rem;
-    font-size: 0.74rem;
+}
+
+@media (max-width: 580px) {
+  .deck-drop-grid {
+    grid-template-columns: 1fr;
   }
 }
