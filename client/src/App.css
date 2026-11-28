@@ -23,30 +23,160 @@
   flex-direction: column;
   position: relative;
   background-color: var(--bg-deep);
+  overflow-x: hidden;
+  transition: background-color 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Background Atmosphere */
-.radial-glow {
+/* =========================================================
+   DYNAMIC COLOR-SHIFTING AURORA MESH BACKGROUND
+========================================================= */
+
+.aurora-mesh-container {
   position: fixed;
-  border-radius: 50%;
-  filter: blur(140px);
+  inset: 0;
   pointer-events: none;
-  opacity: 0.25;
   z-index: 0;
+  overflow: hidden;
 }
-.glow-1 {
-  width: 500px;
-  height: 500px;
-  top: -100px;
-  left: 20%;
-  background: var(--primary);
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  will-change: transform, opacity, background;
+  mix-blend-mode: screen;
 }
-.glow-2 {
-  width: 600px;
-  height: 600px;
-  bottom: -150px;
-  right: 15%;
-  background: var(--accent);
+
+/* Primary Top Left Aurora Orb: Cycles Amber -> Violet -> Cyan -> Emerald */
+.aurora-orb-1 {
+  width: 650px;
+  height: 650px;
+  top: -150px;
+  left: 10%;
+  background: radial-gradient(circle, #f59e0b 0%, rgba(217, 119, 6, 0.4) 60%, transparent 100%);
+  opacity: 0.35;
+  animation: aurora-drift-1 18s ease-in-out infinite alternate,
+             aurora-color-shift-1 24s ease-in-out infinite;
+}
+
+/* Secondary Bottom Right Aurora Orb: Counter-shifting colors */
+.aurora-orb-2 {
+  width: 750px;
+  height: 750px;
+  bottom: -200px;
+  right: 5%;
+  background: radial-gradient(circle, #fb923c 0%, rgba(180, 83, 9, 0.3) 60%, transparent 100%);
+  opacity: 0.30;
+  animation: aurora-drift-2 22s ease-in-out infinite alternate,
+             aurora-color-shift-2 24s ease-in-out infinite;
+}
+
+/* Center Floating Accent Orb */
+.aurora-orb-3 {
+  width: 450px;
+  height: 450px;
+  top: 40%;
+  left: 45%;
+  background: radial-gradient(circle, #d97706 0%, rgba(245, 158, 11, 0.2) 60%, transparent 100%);
+  opacity: 0.22;
+  animation: aurora-drift-3 15s ease-in-out infinite alternate,
+             aurora-color-shift-3 24s ease-in-out infinite;
+}
+
+/* Subtle Film Grain Noise Texture */
+.aurora-noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Orb 1 Drift Keyframe (Breathing motion across the screen) */
+@keyframes aurora-drift-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(120px, 80px) scale(1.18); }
+  100% { transform: translate(-80px, 140px) scale(0.95); }
+}
+
+/* Orb 2 Drift Keyframe */
+@keyframes aurora-drift-2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-140px, -90px) scale(1.15); }
+  100% { transform: translate(70px, -130px) scale(0.92); }
+}
+
+/* Orb 3 Drift Keyframe */
+@keyframes aurora-drift-3 {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+  50% { transform: translate(-100px, 110px) scale(1.25); opacity: 0.35; }
+  100% { transform: translate(120px, -70px) scale(0.85); opacity: 0.22; }
+}
+
+/* Color Shift Cycle for Orb 1: Warm Amber -> Neon Violet -> Cyber Mint -> Luxury Gold */
+@keyframes aurora-color-shift-1 {
+  0%, 100% {
+    background: radial-gradient(circle, #f59e0b 0%, rgba(217, 119, 6, 0.35) 60%, transparent 100%);
+  }
+  25% {
+    background: radial-gradient(circle, #8b5cf6 0%, rgba(124, 58, 237, 0.35) 60%, transparent 100%);
+  }
+  50% {
+    background: radial-gradient(circle, #06b6d4 0%, rgba(8, 145, 178, 0.35) 60%, transparent 100%);
+  }
+  75% {
+    background: radial-gradient(circle, #10b981 0%, rgba(5, 150, 105, 0.35) 60%, transparent 100%);
+  }
+}
+
+/* Color Shift Cycle for Orb 2: Sunset Coral -> Electric Indigo -> Emerald -> Deep Amber */
+@keyframes aurora-color-shift-2 {
+  0%, 100% {
+    background: radial-gradient(circle, #fb923c 0%, rgba(180, 83, 9, 0.3) 60%, transparent 100%);
+  }
+  25% {
+    background: radial-gradient(circle, #6366f1 0%, rgba(79, 70, 229, 0.3) 60%, transparent 100%);
+  }
+  50% {
+    background: radial-gradient(circle, #10b981 0%, rgba(4, 120, 87, 0.3) 60%, transparent 100%);
+  }
+  75% {
+    background: radial-gradient(circle, #ec4899 0%, rgba(190, 24, 93, 0.3) 60%, transparent 100%);
+  }
+}
+
+/* Color Shift Cycle for Orb 3 */
+@keyframes aurora-color-shift-3 {
+  0%, 100% {
+    background: radial-gradient(circle, #d97706 0%, rgba(245, 158, 11, 0.25) 60%, transparent 100%);
+  }
+  33% {
+    background: radial-gradient(circle, #a855f7 0%, rgba(147, 51, 234, 0.25) 60%, transparent 100%);
+  }
+  66% {
+    background: radial-gradient(circle, #14b8a6 0%, rgba(13, 148, 136, 0.25) 60%, transparent 100%);
+  }
+}
+
+/* Active Auditing State: Pulsing energy wave when documents are being compared */
+.layout.is-auditing .aurora-orb {
+  animation-duration: 4s !important;
+  opacity: 0.55;
+  filter: blur(100px);
+}
+
+/* Mode-Specific Mood Tint Overrides for Instant Visual Differentiation */
+.layout.theme-mode-academic .aurora-orb-1 {
+  background: radial-gradient(circle, #0284c7 0%, rgba(3, 105, 161, 0.4) 60%, transparent 100%);
+}
+.layout.theme-mode-legal .aurora-orb-1 {
+  background: radial-gradient(circle, #9333ea 0%, rgba(126, 34, 206, 0.4) 60%, transparent 100%);
+}
+.layout.theme-mode-finance .aurora-orb-1 {
+  background: radial-gradient(circle, #f59e0b 0%, rgba(217, 119, 6, 0.4) 60%, transparent 100%);
+}
+.layout.theme-mode-policy .aurora-orb-1 {
+  background: radial-gradient(circle, #10b981 0%, rgba(5, 150, 105, 0.4) 60%, transparent 100%);
 }
 
 /* Header */

@@ -1756,7 +1756,7 @@ export default function App() {
   };
 
   return (
-    <div className="layout">
+    <div className={`layout theme-mode-${selectedModeId} ${loading ? "is-auditing" : ""}`}>
       {/* Toast Alert */}
       {toastMessage && (
         <div className="toast-pill">
@@ -1765,9 +1765,13 @@ export default function App() {
         </div>
       )}
 
-      {/* Atmosphere Glows */}
-      <div className="radial-glow glow-1" />
-      <div className="radial-glow glow-2" />
+      {/* Dynamic Aurora Ambient Shifting Orbs */}
+      <div className="aurora-mesh-container">
+        <div className="aurora-orb aurora-orb-1" />
+        <div className="aurora-orb aurora-orb-2" />
+        <div className="aurora-orb aurora-orb-3" />
+        <div className="aurora-noise-overlay" />
+      </div>
 
       {/* Navigation */}
       <header className="header">
